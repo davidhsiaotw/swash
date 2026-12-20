@@ -1,0 +1,1 @@
+A real-time ocean and beach renderer built on Vulkan, with all shaders written in Slang. It renders animated waves rolling onto a sandy shore, with realistic water reflections, sunlight sparkle, and a floating sphere that bobs and drifts with the waves. The scene can be explored freely with a first-person camera.
