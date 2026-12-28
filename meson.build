@@ -98,3 +98,6 @@ executable('ocean',
   dependencies: [vulkan_dep, glfw_dep, glm_dep, vma_dep],
   build_rpath: is_windows ? '' : vulkan_lib_dirs[0],
 )
+
+# The loader reads vk_layer_settings.txt from the working directory; a copy in build/ keeps sync validation on when launched from build/ (e.g. RenderDoc).
+fs.copyfile('vk_layer_settings.txt')
