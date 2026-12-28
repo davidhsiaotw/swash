@@ -1,0 +1,2 @@
+option('vulkan_sdk', type: 'string', value: '',
+       description: 'Vulkan SDK root (x86_64 dir); defaults to $VULKAN_SDK')
