@@ -7,7 +7,7 @@ Establish a complete, debuggable vertical slice using **C++20, Vulkan 1.4 (`vk::
 
 ---
 
-## 1. Deliverables (Single-Step Milestones)
+## 1. Deliverables (Steps)
 Implement and verify these steps strictly one turn at a time.
 
 1. **Build System & Toolchain Skeleton**
@@ -80,7 +80,7 @@ Before Phase 1 is considered complete, the renderer and `docs/architecture.md` m
 ---
 
 ## 3. Automated Verification Gate
-Every milestone PR must pass all applicable commands before merging into `dev` (and `dev` merges into `main` once Phase 1 is complete):
+Every step PR must pass all applicable commands before merging into `dev` (and `dev` merges into `main` once Phase 1 is complete):
 - [ ] `meson compile -C build` succeeds with zero warnings; editing `shaders/camera.slang` automatically triggers recompilation of `shaders/fullscreen.slang` (from Step 5 onward).
 - [ ] `meson test -C build` passes all struct layout and camera math tests (from Step 6 onward).
 - [ ] `./build/ocean --frames 5` exits with code `0` and **zero** Validation Layer / Synchronization Validation messages (from Step 4 onward).
