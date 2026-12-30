@@ -88,7 +88,7 @@
   - **Body:** Separate from the header with a blank line. Explain **what** changed and **why** (contrasting previous vs. new behavior when relevant).
     - Keep sentences short and clear; separate distinct points with blank lines.
     - Use bullet points instead of long, run-on sentences when listing multiple items.
-  - **Trailers:** Place at the bottom after a blank line for issue/PR references, co-authors, and DCO sign-off (`git commit -s`).
+  - **Trailers:** Place at the bottom after a blank line for issue references (`Refs: #123`), co-authors, and DCO sign-off (`git commit -s`).
 
 ## AI Collaboration Workflow
 - **Single-Step Changes:** Implement one focused feature or fix per turn. Do not refactor unrelated files.
