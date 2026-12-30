@@ -19,13 +19,14 @@ Implement and verify these steps strictly one turn at a time.
    - Add root `vk_layer_settings.txt` enabling Synchronization Validation (`validate_sync = true`), and configure Meson to copy it into `build/` so validation settings stay active whether launched from the repo root or from RenderDoc.
    - Include a minimal compilable `src/main.cpp` stub and a dummy `.slang` shader to verify C++ compilation and `slangc` `depfile` tracking end-to-end.
 
-2. **Vulkan 1.4 Context, Validation Gate & VMA**
-   - Initialize `vk::raii::Instance`, `VK_EXT_debug_utils` messenger, `PhysicalDevice`, `Device` (enabling Vulkan 1.4 core features: `dynamicRendering`, `synchronization2`, `scalarBlockLayout`), and Graphics/Present `Queue`.
-   - Initialize VMA inside a minimal RAII wrapper to lock in strict reverse-destruction order early (`device.waitIdle()` -> GPU resources -> VMA -> `Device`). Confirm WrapDB provides VMA 3.2+ for Vulkan 1.4 compatibility, and explicitly populate `VmaVulkanFunctions` (`vkGetInstanceProcAddr` / `vkGetDeviceProcAddr`) from `vk::raii`'s dynamic dispatcher.
+2. **Window, Surface, Vulkan 1.4 Context & VMA**
+   - Initialize GLFW, create the window, and enable `glfwGetRequiredInstanceExtensions()` when creating `vk::raii::Instance` and the `VK_EXT_debug_utils` messenger.
+   - Create `vk::raii::SurfaceKHR` (converting to raw C handles strictly at the GLFW boundary) before selecting the `PhysicalDevice` so queue family presentation support (`getSurfaceSupportKHR`) can be verified cleanly.
+   - Select `PhysicalDevice` and create `Device` (enabling `VK_KHR_swapchain` plus Vulkan 1.4 core features: `dynamicRendering`, `synchronization2`, `scalarBlockLayout`) and the Graphics/Present `Queue`.
+   - Initialize VMA inside a minimal RAII wrapper to lock in strict reverse-destruction order early (`device.waitIdle()` -> GPU resources -> VMA -> `Device` -> `SurfaceKHR` -> `Instance`). Confirm WrapDB provides VMA 3.2+ for Vulkan 1.4 compatibility, and explicitly populate `VmaVulkanFunctions` (`vkGetInstanceProcAddr` / `vkGetDeviceProcAddr`) from `vk::raii`'s dynamic dispatcher.
    - Wire the Debug Messenger callback to increment an atomic counter on any `Warning` or `Error`, forcing `EXIT_FAILURE` on shutdown if non-zero.
 
-3. **Window, Swapchain & Debug Object Naming**
-   - Create the GLFW window and Vulkan `SurfaceKHR` (converting to raw C handles strictly at the GLFW boundary).
+3. **Swapchain, Resize Handling & Debug Object Naming**
    - Create the Swapchain (preferring `vk::Format::eB8G8R8A8Srgb` or `eR8G8B8A8Srgb` with `vk::ColorSpaceKHR::eSrgbNonlinear`) and Swapchain `ImageView`s with clean teardown/recreation support. Handle window minimization by blocking on `glfwWaitEvents()` whenever `glfwGetFramebufferSize` reports `0x0` before recreating the swapchain.
    - Add a helper for `setDebugUtilsObjectNameEXT` and assign readable custom names to all created Vulkan objects (`Queue`, `Swapchain` images/views, and later `Pipeline`).
 
